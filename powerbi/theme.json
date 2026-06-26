@@ -1,0 +1,86 @@
+{
+  "name": "Executive Corporate Glass",
+  "dataColors": [
+    "#1f4e79",
+    "#2f5597",
+    "#ed7d31",
+    "#70ad47",
+    "#ffc000",
+    "#4472c4",
+    "#9e480e",
+    "#997300"
+  ],
+  "background": "#0e1117",
+  "foreground": "#ffffff",
+  "tableAccent": "#1f4e79",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1a1f29"
+              }
+            },
+            "transparency": 20
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2c3545"
+              }
+            },
+            "width": 1
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#ffffff"
+              }
+            },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI",
+            "bold": true
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "transparency": 70,
+            "preset": "Custom",
+            "direction": 135,
+            "distance": 4,
+            "blur": 8
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0e1117"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

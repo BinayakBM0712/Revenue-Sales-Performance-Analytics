@@ -1,0 +1,160 @@
+-- =====================================================================
+-- DAX MEASURES REPOSITORY: Revenue & Profitability Performance
+-- Mapped to the metrics layer
+-- =====================================================================
+
+-- =====================================================================
+-- SECTION 1: BUSINESS METRICS (Operational & Transactional)
+-- =====================================================================
+
+-- Total Sales (Gross Revenue)
+Total Sales = SUM(Fact_Orders[Sales])
+
+-- Total Profit (Net Profit)
+Total Profit = SUM(Fact_Orders[Profit])
+
+-- Total Quantity (Units Sold)
+Total Quantity = SUM(Fact_Orders[Quantity])
+
+-- Total Orders
+Total Orders = DISTINCTCOUNT(Fact_Orders[Order_ID])
+
+-- Active Customers
+Active Customers = DISTINCTCOUNT(Fact_Orders[Customer_Key])
+
+-- Average Discount Rate
+Average Discount = AVERAGE(Fact_Orders[Discount])
+
+-- Average Selling Price (ASP)
+Average Selling Price = DIVIDE([Total Sales], [Total Quantity], 0)
+
+-- COGS (Cost of Goods Sold - Inferred)
+Total COGS = [Total Sales] - [Total Profit]
+
+
+-- =====================================================================
+-- SECTION 2: EXECUTIVE KPIs (Analytical & Strategic)
+-- =====================================================================
+
+-- Net Profit Margin %
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+-- Average Shipping Duration in Days
+Avg Shipping Days = AVERAGE(Fact_Orders[Ship_Days])
+
+-- Monthly Revenue MoM Growth %
+Sales MoM Growth % = 
+VAR CurrentSales = [Total Sales]
+VAR PreviousMonthSales = 
+    CALCULATE(
+        [Total Sales],
+        DATEADD(Dim_Calendar[Date], -1, MONTH)
+    )
+RETURN
+    DIVIDE(CurrentSales - PreviousMonthSales, PreviousMonthSales, 0)
+
+-- Yearly Revenue YoY Growth %
+Sales YoY Growth % = 
+VAR CurrentSales = [Total Sales]
+VAR PreviousYearSales = 
+    CALCULATE(
+        [Total Sales],
+        SAMEPERIODLASTYEAR(Dim_Calendar[Date])
+    )
+RETURN
+    DIVIDE(CurrentSales - PreviousYearSales, PreviousYearSales, 0)
+
+-- Cumulative Sales (YTD Running Total)
+Sales YTD = 
+TOTALYTD(
+    [Total Sales],
+    Dim_Calendar[Date]
+)
+
+-- 3-Month Rolling Average Revenue
+Sales 3M Rolling Average = 
+VAR MaxDate = MAX(Dim_Calendar[Date])
+RETURN
+    CALCULATE(
+        AVERAGEX(
+            VALUES(Dim_Calendar[Month_Name]),
+            [Total Sales]
+        ),
+        DATESINPERIOD(
+            Dim_Calendar[Date],
+            MaxDate,
+            -3,
+            MONTH
+        )
+    )
+
+-- Repeat Customer Rate %
+Repeat Customer Rate = 
+VAR ActiveCust = 
+    ADDCOLUMNS(
+        VALUES(Fact_Orders[Customer_Key]),
+        "@Orders", [Total Orders]
+    )
+VAR RepeatCustCount = 
+    COUNTROWS(
+        FILTER(ActiveCust, [@Orders] > 1)
+    )
+VAR TotalCustCount = 
+    COUNTROWS(ActiveCust)
+RETURN
+    DIVIDE(RepeatCustCount, TotalCustCount, 0)
+
+-- Revenue Leakage % (Proportion of Sales from unprofitable transactions)
+Revenue Leakage % = 
+VAR UnprofitableSales = 
+    CALCULATE(
+        [Total Sales],
+        Fact_Orders[Profit] < 0
+    )
+RETURN
+    DIVIDE(UnprofitableSales, [Total Sales], 0)
+
+-- Discount Effectiveness Ratio (DER)
+-- Measures sales generated per dollar of discounts given
+Discount Value Given = 
+SUMX(
+    Fact_Orders,
+    Fact_Orders[Sales] * Fact_Orders[Discount]
+)
+
+Discount Effectiveness = 
+DIVIDE([Total Sales], [Discount Value Given], 0)
+
+-- Customer Lifetime Value (CLV - Average Sales per customer)
+Average Customer Sales (CLV) = 
+DIVIDE([Total Sales], [Active Customers], 0)
+
+
+-- =====================================================================
+-- SECTION 3: ADVANCED PREDICTIVE & PARETO METRICS
+-- =====================================================================
+
+-- Customer Pareto Contribution % (Cumulative sales share)
+Customer Sales Share Pct = 
+VAR TotalSalesVal = CALCULATE([Total Sales], ALL(Dim_Customers))
+VAR CurrentSalesVal = [Total Sales]
+RETURN
+    DIVIDE(CurrentSalesVal, TotalSalesVal, 0)
+
+-- Demand Forecast Accuracy %
+-- Calculated as 1 - MAPE (Mean Absolute Percentage Error)
+-- Assuming a system-stored forecast measure [Forecasted Sales] loaded from planning data
+Actual Sales vs Forecast Variance = 
+[Total Sales] - [Forecasted Sales]
+
+Forecast MAPE = 
+AVERAGEX(
+    VALUES(Dim_Calendar[Month_Name]),
+    DIVIDE(
+        ABS([Total Sales] - [Forecasted Sales]),
+        [Total Sales],
+        0
+    )
+)
+
+Forecast Accuracy % = 1 - [Forecast MAPE]

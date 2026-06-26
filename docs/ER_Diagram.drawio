@@ -1,0 +1,55 @@
+<mxfile host="Electron" modified="2026-06-26T07:34:00.000Z" agent="Antigravity Agent" version="20.0.0" type="device">
+  <diagram id="ER-Star-Schema" name="Superstore Star Schema">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Fact_Orders Table Box -->
+        <mxCell id="fact_orders" value="&lt;b&gt;Fact_Orders&lt;/b&gt;&lt;hr/&gt;🔑 Order_Line_ID (INT)&lt;br/&gt;🔗 Order_Date_Key (INT)&lt;br/&gt;🔗 Customer_Key (INT)&lt;br/&gt;🔗 Product_Key (INT)&lt;br/&gt;🔗 Region_Key (INT)&lt;br/&gt;Order_ID (VARCHAR)&lt;br/&gt;Sales (DECIMAL)&lt;br/&gt;Quantity (INT)&lt;br/&gt;Discount (DECIMAL)&lt;br/&gt;Profit (DECIMAL)&lt;br/&gt;Shipping_Mode (VARCHAR)&lt;br/&gt;Order_Priority (VARCHAR)" style="shape=swimlane;fontStyle=0;childLayout=sheetLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;align=center;fillColor=#1F4E79;fontColor=#ffffff;strokeColor=#404040;" parent="1" vertex="1">
+          <mxGeometry x="300" y="240" width="220" height="250" as="geometry" />
+        </mxCell>
+        
+        <!-- Dim_Customers Table Box -->
+        <mxCell id="dim_customers" value="&lt;b&gt;Dim_Customers&lt;/b&gt;&lt;hr/&gt;🔑 Customer_Key (INT)&lt;br/&gt;Customer_ID (VARCHAR)&lt;br/&gt;Customer_Name (VARCHAR)&lt;br/&gt;Segment (VARCHAR)" style="shape=swimlane;fontStyle=0;childLayout=sheetLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;align=center;fillColor=#2F5597;fontColor=#ffffff;strokeColor=#404040;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="200" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Dim_Products Table Box -->
+        <mxCell id="dim_products" value="&lt;b&gt;Dim_Products&lt;/b&gt;&lt;hr/&gt;🔑 Product_Key (INT)&lt;br/&gt;Product_ID (VARCHAR)&lt;br/&gt;Product_Name (VARCHAR)&lt;br/&gt;Category (VARCHAR)&lt;br/&gt;Sub_Category (VARCHAR)" style="shape=swimlane;fontStyle=0;childLayout=sheetLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;align=center;fillColor=#2F5597;fontColor=#ffffff;strokeColor=#404040;" parent="1" vertex="1">
+          <mxGeometry x="580" y="40" width="200" height="140" as="geometry" />
+        </mxCell>
+        
+        <!-- Dim_Calendar Table Box -->
+        <mxCell id="dim_calendar" value="&lt;b&gt;Dim_Calendar&lt;/b&gt;&lt;hr/&gt;🔑 Calendar_Key (INT)&lt;br/&gt;Date (DATE)&lt;br/&gt;Day (INT)&lt;br/&gt;Month (INT)&lt;br/&gt;Month_Name (VARCHAR)&lt;br/&gt;Quarter (INT)&lt;br/&gt;Year (INT)" style="shape=swimlane;fontStyle=0;childLayout=sheetLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;align=center;fillColor=#2F5597;fontColor=#ffffff;strokeColor=#404040;" parent="1" vertex="1">
+          <mxGeometry x="40" y="320" width="200" height="170" as="geometry" />
+        </mxCell>
+        
+        <!-- Dim_Regions Table Box -->
+        <mxCell id="dim_regions" value="&lt;b&gt;Dim_Regions&lt;/b&gt;&lt;hr/&gt;🔑 Region_Key (INT)&lt;br/&gt;City (VARCHAR)&lt;br/&gt;State (VARCHAR)&lt;br/&gt;Region (VARCHAR)&lt;br/&gt;Regional_Manager (VARCHAR)" style="shape=swimlane;fontStyle=0;childLayout=sheetLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;align=center;fillColor=#2F5597;fontColor=#ffffff;strokeColor=#404040;" parent="1" vertex="1">
+          <mxGeometry x="580" y="320" width="200" height="140" as="geometry" />
+        </mxCell>
+        
+        <!-- Customer Connector -->
+        <mxCell id="conn_customer" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeWidth=1.5;strokeColor=#7F7F7F;" parent="1" source="dim_customers" target="fact_orders" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Product Connector -->
+        <mxCell id="conn_product" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;strokeWidth=1.5;strokeColor=#7F7F7F;" parent="1" source="dim_products" target="fact_orders" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Calendar Connector -->
+        <mxCell id="conn_calendar" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeWidth=1.5;strokeColor=#7F7F7F;" parent="1" source="dim_calendar" target="fact_orders" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Region Connector -->
+        <mxCell id="conn_region" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;strokeWidth=1.5;strokeColor=#7F7F7F;" parent="1" source="dim_regions" target="fact_orders" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
